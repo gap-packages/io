@@ -119,7 +119,7 @@ This file describes changes in the IO package.
 
 ## 4.5.1 (2018-01-10)
 
-- Fix a bug which could break usage IO_mkstemp or IO_mkdtemp in
+- Fix a bug which could break usage of IO_mkstemp or IO_mkdtemp in
   a loaded GAP workspace
 - Improve integration with GAP 4.9 build system
 
@@ -155,12 +155,12 @@ This file describes changes in the IO package.
 ## 4.4.4 (2014-11-19)
 
 - Fix a bug in the IO_Write code, which for example could cause
-  IO_WriteLine to fail for certain long string
+  IO_WriteLine to fail for certain long strings
 
 ## 4.4.3 (2014-11-08)
 
 - Tweak the build system to avoid potential issues when the source
-  code gets repackages by third parties (e.g. by the GAP team, when
+  code gets repackaged by third parties (e.g. by the GAP team, when
   creating their big package archives)
 
 ## 4.4.2 (2014-10-02)
@@ -207,7 +207,7 @@ This file describes changes in the IO package.
 - Change "source" to "." in AC_FIND_GAP to provide support for BSD.
 - Add script "configure_like_gap"
 - Compile documentation against 4.5.4
-- Fix installations instructions, remove static linking from README.
+- Fix installation instructions, remove static linking from README.
 
 ## 4.1 (2012-01-30)
 
@@ -281,7 +281,7 @@ This file describes changes in the IO package.
   StabChain)
 - Pickling/Unpickling of matrix groups (only generators and Size)
 - Pickling/Unpickling of finite fields
-- Set Host component of HTTP request header by default of the name
+- Set Host component of HTTP request header by default to the name
   of the server argument in SingleHTTPRequest.
 - Olexandr Konovalov's CheckForUpdates function.
 - Released revision 289 as 2.1: 26.2.2007
@@ -306,7 +306,7 @@ This file describes changes in the IO package.
 - IO_StartPipeline
 - IO_StringFilterFile, IO_FileFilterString
 - paths to executables do PATH lookups using IO_FindExecutable
-- IO_FilteredFile to create a File object which filteres through a pipeline.
+- IO_FilteredFile to create a File object which filters through a pipeline.
 - Let IO_Close automatically call IO_WaitPid under certain circumstances.
 - Released revision 238 as 2.0: 12.12.2006
 
@@ -328,7 +328,7 @@ This file describes changes in the IO package.
 
 - Big changes in the buffered I/O functionality to allow for non-blocking
   I/O with buffers. Documented all. This changed the interface to buffered
-  I/O considerable!
+  I/O considerably!
 - Test code for buffered I/O.
 - Test code for pickling/unpickling.
 - Some small bug fixes of bugs found during development of test code.
