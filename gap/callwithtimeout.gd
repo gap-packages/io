@@ -12,7 +12,7 @@
 ##
 ##  <Description>
 ##  <C>IO_CallWithTimeout</C> and <C>IO_CallWithTimeoutList</C> allow calling
-##  a function with a limit on length of time it will run. The function is run
+##  a function with a limit on the length of time it will run. The function is run
 ##  inside a copy of the current GAP session, so any changes it makes to
 ##  global variables are thrown away when the function finishes or times
 ##  out. The return value of <A>func</A> is passed back to the current GAP
@@ -45,7 +45,7 @@
 ##  <C>hours</C>, <C>days</C> and <C>weeks</C>. Any of these components which
 ##  is present should be bound to a positive integer, rational or float and
 ##  the times represented are totalled to give the actual timeout. As a
-##  shorthand, a single positive integers may be supplied, and is taken as a
+##  shorthand, a single positive integer may be supplied, and is taken as a
 ##  number of microseconds. Further components are permitted and ignored, to
 ##  allow for future functionality.<P/>
 ##

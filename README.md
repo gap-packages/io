@@ -35,7 +35,7 @@ for further options.
 
 Afterwards call `make` to compile a binary file.
 
-The package willnot work without this step.
+The package will not work without this step.
 
 If you installed the package in another `pkg` directory than the standard
 `pkg` directory in your GAP 4 installation, then you have to add the path

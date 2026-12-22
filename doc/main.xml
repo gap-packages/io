@@ -21,7 +21,7 @@ for serialisation of arbitrary &GAP; objects is implemented.
 Finally, an implementation of the client side of the HTTP protocol is
 included in the package.<P/>
 
-This package allows to use file based I/O, access to links and file
+This package allows one to use file based I/O, access to links and file
 systems, pipes, sockets, and the UDP and TCP/IP protocols.<P/>
 
 By default the <Package>IO</Package> package  is  not automatically   loaded
@@ -197,7 +197,7 @@ in the global <C>IO</C> record. <P/>
 
 <E>Warning:</E> Existence of many of these functions and constants
 is platform dependent. The compilation process checks existence and
-this leads to the situation that on the &GAP; levels the functions
+this leads to the situation that on the &GAP; level the functions
 and constants are there or not. If you want to develop platform
 independent &GAP; code using this package, then you have to check
 for existence of the functions and constants you need.
@@ -222,7 +222,7 @@ The <C>write</C> function is similar, it also takes four arguments:
 <A>offset</A> is an offset within this string (zero based), and
 <A>count</A> is the number of bytes to write, starting from position
 <M><A>offset</A>+1</M> in the string <A>st</A>. The number of bytes
-written is returned, or a <C>fail</C> in case of an error. <P/>
+written is returned, or <C>fail</C> in case of an error. <P/>
 
 The <C>opendir</C> function only returns <C>true</C> or <C>fail</C>. <P/>
 
@@ -269,7 +269,7 @@ As of now, the file locking mechanisms of <C>fcntl</C> using
 <Section>
     <Heading>The low-level functions in detail</Heading>
 
-Nearly all of this functions return an integer result in the C library.
+Nearly all of these functions return an integer result in the C library.
 On the &GAP; level this is either returned as a non-negative integer
 in case of success or as <K>fail</K> in case of an error (where on the
 C level <M>-1</M> would be returned). If the integer can only be <M>0</M>
@@ -495,7 +495,7 @@ them, so that it can be stopped with <Ref Func="IO_kill"/>.
 <Description>
 Returns the file meta data for an opened file.
 For details see <Q><C>man 2 fstat</C></Q>. A &GAP; record is returned with
-the same entries than a <C>struct stat</C>.
+the same entries as a <C>struct stat</C>.
 </Description>
 </ManSection>
 
@@ -673,7 +673,7 @@ For details see <Q><C>man 2 lseek</C></Q>.
 <Description>
 Returns the file meta data for a file not following links.
 For details see <Q><C>man 2 lstat</C></Q>. A &GAP; record is returned with
-the same entries than a <C>struct stat</C>.
+the same entries as a <C>struct stat</C>.
 </Description>
 </ManSection>
 
@@ -960,7 +960,7 @@ looked up by <C>getprotobyname</C>.
 <Description>
 Returns the file metadata for the file <A>pathname</A>.
 For details see <Q><C>man 2 stat</C></Q>. A &GAP; record is returned with
-the same entries than a <C>struct stat</C>.
+the same entries as a <C>struct stat</C>.
 </Description>
 </ManSection>
 
@@ -1039,7 +1039,7 @@ care about the return value of the process, call
 Disowns a child process. This means there is no need to call
 <Ref Func="IO_WaitPid"/>. Calling <Ref Func="IO_WaitPid"/> on
 a pid which was previously passed to <Ref Func="IO_IgnorePid"/>
-may cause an infinite loop.F
+may cause an infinite loop.
 </Description>
 </ManSection>
 
@@ -1093,12 +1093,12 @@ as a list of strings of the form <Q>key=value</Q>.
       Comm="Installs our SIGCHLD handler."/>
 <Returns> <K>true</K> or <K>false</K> </Returns>
 <Description>
-Installs our SIGCHLD handler. This functions works as an idempotent. That
+Installs our SIGCHLD handler. This function works as an idempotent. That
 is, calling it twice does exactly the same as calling it once. It returns
 <K>true</K> when it is called for the first time since then a pointer to
 the old signal handler is stored in a global variable. This function is
 automatically called by any function which creates new processes,
-so never needs to be called unless the handler was explictly disabled with
+so never needs to be called unless the handler was explicitly disabled with
 <Ref Func="IO_RestoreSIGCHLDHandler"/>
 See <Ref Func="IO_fork"/>.
 <P/>
@@ -1305,7 +1305,7 @@ be a <C>File</C> object <A>f</A>. It reads lines of data (where the
 definition of line is operating system dependent) either until
 end of file (without a second argument) or up to <A>max</A> lines
 (with a second argument <A>max</A>. A list of strings with the result is
-returned, if everything went well and <K>fail</K> oterwise. In the
+returned, if everything went well and <K>fail</K> otherwise. In the
 latter case, one can query the error with <Ref Func="LastSystemError"
 BookName="ref"/>.<P/>
 
@@ -1899,7 +1899,7 @@ child processes.
 <Func Name="IO_SendStringBackground" Arg="f, st"
       Comm="Sends away the string st to f in the background"/>
 <Description>
-This functions uses <Ref Func="IO_Write"/> to write the whole string
+This function uses <Ref Func="IO_Write"/> to write the whole string
 <A>st</A> to the <C>File</C> object <A>f</A>. However, this is done
 by forking off a child process identical to the calling &GAP; process
 that does the sending. The calling &GAP; process returns immediately, even
@@ -1975,7 +1975,7 @@ the termination of the child process but does not restore the
 original &GAP; SIGCHLD signal handler
 (see <Ref Func="IO_InstallSIGCHLDHandler"/>).
 <P/>
-The functions returns either <K>fail</K> if an error occurred, or otherwise
+The function returns either <K>fail</K> if an error occurred, or otherwise
 a record with components <K>out</K> and <K>err</K> which are bound
 to strings containing the full standard output and standard error
 of the called process, and <K>status</K> which is the status returned from
@@ -1995,7 +1995,7 @@ nearly arbitrary &GAP; objects to disk or transfer them over the network.
 To this end, one wants to convert them to a byte stream that is platform
 independent and can later be converted back to a copy of the same object
 in memory, be it in the same &GAP; process or another one maybe even on
-another machine. The main problem here are the vast amount of different
+another machine. The main problem here is the vast amount of different
 types occurring in &GAP; and the possibly highly self-referential
 structure of &GAP; objects.
 
@@ -2054,7 +2054,7 @@ to each other and to other objects.<P/>
         The resulting byte stream can be read again using the operation
         <Ref Oper="IO_Unpickle"/> and is platform- and architecture
         independent. Especially the question whether a system has
-        32 bit or 64 bit wide words and the question of endianess
+        32 bit or 64 bit wide words and the question of endianness
         does not matter.
         <P/>
         Note that not all of &GAP;'s object types are supported but it
@@ -2227,7 +2227,7 @@ the HTTP protocol can perform a much bigger variety of tasks.
 <Returns> a record </Returns>
 <Description>
     The first argument <A>hostname</A> must be a string containing the
-    hostname of the server to connect. The second argument <A>port</A>
+    hostname of the server to connect to. The second argument <A>port</A>
     must be an integer in the range from <M>1</M> to <M>65535</M> and
     describes the port to connect to on the server. <P/>
     The function opens a TCP/IP connection to the server and returns
@@ -2256,7 +2256,7 @@ the HTTP protocol can perform a much bigger variety of tasks.
     request, which is given in the first line of the request. This will
     usually be a relative or absolute path name given to the server.
     The argument <A>header</A> must be a &GAP; record. Each bound field
-    of this record will we transformed into one header line with the
+    of this record will be transformed into one header line with the
     name of the component being the key and the value the value. All
     bound values must be strings. The argument <A>body</A> must either
     be a string or <K>false</K>. If it is a string, this string is sent
@@ -2294,7 +2294,7 @@ the HTTP protocol can perform a much bigger variety of tasks.
     <P/> Note that if the <A>method</A> is <K>HEAD</K>, then no body
     is expected (none will be sent anyway) and the function returns
     immediately with empty body. Of course, the <K>Content-Length</K>
-    value in the header is as if it the request would be done with the
+    value in the header is as if the request would be done with the
     <K>GET</K> method.
 </Description>
 </ManSection>
@@ -2691,7 +2691,7 @@ to the idle jobs and removed from the input queue.
 This operation must be called regularly to keep up the communication
 with the clients. It uses <C>select</C> and so does not
 block if the boolean argument <A>block</A> is set to <K>false</K>.
-However, if larger chunks of data has to be sent or received this
+However, if larger chunks of data have to be sent or received this
 operation might need some time to return.
 <P/>
 If the boolean argument <A>block</A> is set to true then the
@@ -2778,7 +2778,7 @@ descriptor) at a time, some code is needed to organise the I/O
 multiplexing. Due to the single-threaded nature of the current &GAP;
 language one has to use <Ref Func="IO_select"/> and some
 buffering and queueing to organise this. This chapter describes a
-relative generic implementation of I/O-multiplexing using so-called
+relatively generic implementation of I/O-multiplexing using so-called
 <Ref Oper="IOHub"/> objects. The basic idea is that an <Ref
     Oper="IOHub"/> object handles lots of I/O connections at the same
 time and maintains a buffer for each of them. There is a very simple
@@ -3103,7 +3103,7 @@ gap> s=ss;
 true
 </Log>
 
-This sequence of commands needs that the program <F>gzip</F> is installed
+This sequence of commands requires that the program <F>gzip</F> is installed
 on your system.
 </Section>
 
@@ -3204,7 +3204,7 @@ true
 
 Note that this works for a certain amount of builtin objects. If you want
 to archive your own objects or more sophisticated objects you have to
-use extend the functionality as explained in Section
+extend the functionality as explained in Section
 <Ref Sect="ExtPickFrame"/>. However, it works for lists and records and
 they may be arbitrarily self-referential.
 
